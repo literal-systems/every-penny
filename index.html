@@ -1,0 +1,570 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">FIRE Planner</title>
+<style vid="5">
+    
+
+    :root {
+        
+        --brand-blue: #78bde5; 
+        --chart-active: #2e2836; 
+        --chart-projected: rgba(46, 40, 54, 0.15); 
+        --surface-white: #ffffff;
+        --surface-grey: #f4f5f7; 
+        
+        
+        --text-main: #1a1a1a;
+        --text-muted: #5e5a55; 
+        
+        
+        --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --font-serif: ui-serif, "Georgia", "Times New Roman", serif; 
+        
+        
+        --radius-card: 24px;
+        --radius-pill: 999px;
+        --border-thin: 1px solid rgba(26, 26, 26, 0.8);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        color: var(--text-main);
+        background-color: var(--surface-white);
+        height: 100vh;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    
+    .app-container {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        height: 100%;
+    }
+
+    
+    .controls-panel {
+        background-color: var(--surface-white);
+        padding: 40px 32px;
+        border-right: 1px solid rgba(0,0,0,0.05);
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .controls-header h1 {
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 20px;
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+    }
+
+    .controls-header p {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .input-section {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .input-section-title {
+        font-family: var(--font-serif); 
+        font-size: 18px;
+        font-weight: 400;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        padding-bottom: 8px;
+        color: var(--text-main);
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .input-group label {
+        font-size: 13px;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .input-wrapper input {
+        width: 100%;
+        background-color: var(--surface-grey);
+        border: none;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-family: var(--font-sans);
+        color: var(--text-main);
+        outline: none;
+        transition: background-color 0.2s;
+    }
+
+    .input-wrapper input:focus {
+        background-color: #eaebee;
+    }
+
+    /* Hide the native number-input spinner arrows */
+    .input-wrapper input[type="number"]::-webkit-inner-spin-button,
+    .input-wrapper input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .input-wrapper input[type="number"] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
+
+    .input-suffix {
+        position: absolute;
+        right: 16px;
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    .slider-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .slider-container input[type="range"] {
+        flex: 1;
+        accent-color: var(--text-main);
+    }
+
+
+    .panel-links {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .settings-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text-main);
+        background-color: var(--surface-grey);
+        border-radius: 16px;
+        padding: 16px 20px;
+        transition: background-color 0.2s;
+    }
+
+    .settings-link:hover {
+        background-color: #eaebee;
+    }
+
+    .settings-link-title {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .settings-link-sub {
+        display: block;
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+
+    
+    .viz-panel {
+        background-color: var(--brand-blue);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 40px 64px;
+        overflow-y: auto;
+    }
+
+    .viz-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 64px;
+    }
+
+    .user-profile {
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: -0.3px;
+    }
+
+    .icon-actions {
+        display: flex;
+        gap: 16px;
+    }
+
+    .icon-actions svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: var(--text-main);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    
+    .hero-metric {
+        margin-bottom: 64px;
+    }
+
+    .metric-label {
+        font-size: 16px;
+        color: rgba(26, 26, 26, 0.7);
+        margin-bottom: 8px;
+        font-weight: 400;
+    }
+
+    .metric-value {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .metric-value .number {
+        font-size: 88px;
+        font-weight: 300; 
+        letter-spacing: -2.5px;
+        line-height: 1;
+    }
+
+    .metric-value .currency {
+        font-size: 24px;
+        font-weight: 400;
+    }
+
+    
+    .btn-circle-thin {
+        width: 40px;
+        height: 40px;
+        border: var(--border-thin);
+        border-radius: 50%;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--text-main);
+    }
+
+    .btn-circle-thin svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 1;
+        stroke-linecap: round;
+    }
+
+    
+    .chart-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 300px;
+        margin-bottom: 64px;
+    }
+
+    .chart-container {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        height: 240px;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        padding-bottom: 16px;
+    }
+
+    /* Bar where a milestone is first reached: solid + a marker dot above it. */
+    .chart-bar.milestone {
+        background-color: var(--chart-active);
+    }
+
+    .chart-bar.milestone::before {
+        content: "";
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--chart-active);
+    }
+
+    .chart-bar {
+        flex: 1;
+        background-color: var(--chart-active);
+        border-radius: var(--radius-pill); 
+        min-width: 16px;
+        max-width: 32px;
+        transition: height 0.3s ease;
+        position: relative;
+    }
+
+    .chart-bar.projected {
+        background-color: var(--chart-projected);
+    }
+
+    .chart-bar:hover::after {
+        content: attr(data-val);
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--surface-white);
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .chart-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 16px;
+        font-size: 13px;
+        color: rgba(26, 26, 26, 0.7);
+    }
+
+    .dropdown-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: 1px solid rgba(26, 26, 26, 0.4);
+        border-radius: var(--radius-pill);
+        padding: 4px 12px;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .info-card {
+        background: var(--surface-white);
+        border-radius: var(--radius-card);
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 160px;
+    }
+
+    .info-card h3 {
+        font-family: var(--font-serif); 
+        font-size: 24px;
+        font-weight: 400;
+        margin-bottom: 12px;
+        color: var(--text-main);
+    }
+
+    .info-card p {
+        font-size: 15px;
+        color: var(--text-muted);
+        line-height: 1.4;
+        max-width: 80%;
+    }
+
+    .card-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: auto;
+    }
+
+    
+    .btn-circle-small {
+        width: 32px;
+        height: 32px;
+        border: var(--border-thin);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        background: transparent;
+    }
+
+</style>
+</head>
+<body vid="6">
+
+<div class="app-container" vid="7">
+    
+    
+    <aside class="controls-panel" vid="8">
+        <header class="controls-header" vid="9">
+            <h1 vid="10">FIRE Planner</h1>
+            <p vid="11">Adjust parameters to calculate your financial independence timeline.</p>
+        </header>
+
+        <section class="input-section" vid="12">
+            <h2 class="input-section-title" vid="13">Current Status</h2>
+            
+            <div class="input-group" vid="14">
+                <label vid="15">Current Age</label>
+                <div class="input-wrapper" vid="16">
+                    <input type="number" id="currentAge" value="32" min="0" max="100" vid="17">
+                    <span class="input-suffix" vid="18">years</span>
+                </div>
+            </div>
+
+            <div class="input-group" vid="19">
+                <label vid="20">Current Net Worth</label>
+                <div class="input-wrapper" vid="21">
+                    <input type="text" id="netWorth" class="currency" inputmode="numeric" value="8,50,000" vid="22">
+                    <span class="input-suffix" vid="23">₹</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="input-section" vid="24">
+            <h2 class="input-section-title" vid="25">Contributions</h2>
+            
+            <div class="input-group" vid="26">
+                <label vid="27">Monthly Savings</label>
+                <div class="input-wrapper" vid="28">
+                    <input type="text" id="monthlySavings" class="currency" inputmode="numeric" value="12,500" vid="29">
+                    <span class="input-suffix" vid="30">₹</span>
+                </div>
+            </div>
+
+            <div class="input-group" vid="31">
+                <label vid="32">Annual Increase</label>
+                <div class="slider-container" vid="33">
+                    <input type="range" id="annualIncrease" min="0" max="10" step="0.5" value="2" vid="34">
+                    <span id="annualIncreaseLabel" style="font-size: 14px; font-weight: 500;" vid="35">2%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="input-section" vid="36">
+            <h2 class="input-section-title" vid="37">Assumptions</h2>
+            
+            <div class="input-group" vid="38">
+                <label vid="39">Expected Annual Return</label>
+                <div class="input-wrapper" vid="40">
+                    <input type="text" id="annualReturn" inputmode="decimal" value="6.5" vid="41">
+                    <span class="input-suffix" vid="42">%</span>
+                </div>
+            </div>
+
+            <div class="input-group" vid="43">
+                <label vid="44">Target FIRE Age</label>
+                <div class="input-wrapper" vid="45">
+                    <input type="number" id="targetAge" value="55" min="1" max="100" vid="46">
+                    <span class="input-suffix" vid="47">years</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="panel-links">
+            <a class="settings-link" href="whatif.html">
+                <span>
+                    <span class="settings-link-title">What-If: Extra Savings</span>
+                    <span class="settings-link-sub">See the impact of saving more this year</span>
+                </span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </a>
+            <a class="settings-link" href="assumptions.html">
+                <span>
+                    <span class="settings-link-title">Advanced Assumptions</span>
+                    <span class="settings-link-sub">Withdrawal rate, inflation &amp; tax</span>
+                </span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+    </aside>
+
+    
+    <main class="viz-panel" vid="48">
+        <div class="viz-top-bar" vid="49">
+            <div class="user-profile" vid="50">Portfolio Projection</div>
+        </div>
+
+        <div class="hero-metric" vid="57">
+            <div class="metric-label" id="metricLabel" vid="58">Projected Net Worth at Age 55</div>
+            <div class="metric-value" vid="59">
+                <span class="number" id="metricValue" vid="60">1,24,50,000</span>
+                <span class="currency" vid="61">₹</span>
+            </div>
+        </div>
+
+        <div class="chart-section" vid="66">
+            <div class="chart-container" id="chartContainer" vid="67"></div>
+            <div class="chart-labels" vid="80">
+                <span id="chartStartLabel" vid="81">Age 28</span>
+                <button class="dropdown-pill" id="granularityToggle" aria-label="Toggle chart resolution" vid="82">
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none" vid="83"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="84"></path></svg>
+                    <span id="granularityLabel">Year</span>
+                </button>
+                <span id="chartEndLabel" vid="85">Age 55</span>
+            </div>
+        </div>
+
+        <div class="cards-grid" vid="86">
+            
+            <div class="info-card" vid="87">
+                <div vid="88">
+                    <h3 id="passiveIncome" vid="89">Passive Income</h3>
+                    <p id="passiveIncomeDesc" vid="90">Expected monthly net income based on your withdrawal strategy.</p>
+                </div>
+                <div class="card-footer" vid="91">
+                    <button class="btn-circle-small" id="passiveIncomeBtn" aria-label="View income details" vid="92">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="93"><path d="M5 12h14M12 5l7 7-7 7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="94"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="info-card" vid="95">
+                <div vid="96">
+                    <h3 vid="97">Milestones</h3>
+                    <p id="milestones" vid="98">Track your progress towards significant wealth accumulation targets.</p>
+                </div>
+                <div class="card-footer" vid="99">
+                    <button class="btn-circle-small" id="milestonesBtn" aria-label="View milestones" vid="100">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="101"><path d="M5 12h14M12 5l7 7-7 7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="102"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
